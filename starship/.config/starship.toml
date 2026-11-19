@@ -1,0 +1,120 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+command_timeout = 500
+right_format = "$time"
+palette = "catppuccin_mocha"
+
+format = """
+$username$hostname$directory$git_branch$git_status$git_state$python$nodejs$rust$golang$java$docker_context$conda$nix_shell$jobs$sudo$cmd_duration$status
+$character"""
+
+[palettes.catppuccin_mocha]
+mauve    = "#cba6f7"
+maroon   = "#eba0ac"
+peach    = "#fab387"
+teal     = "#94e2d5"
+sapphire = "#74c7ec"
+lavender = "#b4befe"
+overlay0 = "#6c7086"
+
+[character]
+success_symbol = "[❯](bold teal)"
+error_symbol   = "[❯](bold maroon)"
+vimcmd_symbol  = "[❮](bold mauve)"
+
+[username]
+format = "[$user]($style)"
+style_user = "peach"
+style_root = "bold maroon"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style) "
+style = "peach"
+
+[directory]
+truncation_length = 3
+truncation_symbol = "…/"
+style = "bold sapphire"
+read_only = " 󰌾"
+read_only_style = "maroon"
+truncate_to_repo = true
+
+[git_branch]
+symbol = "\ue0a0 "
+style = "bold mauve"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "peach"
+format = "([$all_status$ahead_behind]($style) )"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "bold maroon"
+
+[python]
+format = "[$symbol$version]($style) "
+symbol = "\ue73c "
+style = "lavender"
+
+[nodejs]
+format = "[$symbol$version]($style) "
+style = "teal"
+
+[rust]
+format = "[$symbol$version]($style) "
+style = "maroon"
+
+[golang]
+format = "[$symbol$version]($style) "
+style = "sapphire"
+
+[docker_context]
+format = "[$symbol$context]($style) "
+only_with_files = true
+style = "sapphire"
+
+[cmd_duration]
+min_time = 2000
+format = "[$duration]($style) "
+style = "overlay0"
+
+[status]
+disabled = false
+symbol = "✘ "
+format = "[$symbol$status]($style) "
+style = "maroon"
+
+[java]
+format = "[$symbol$version]($style) "
+style = "peach"
+
+[conda]
+format = "[$symbol$environment]($style) "
+style = "teal"
+
+[nix_shell]
+format = "[$symbol$state]($style) "
+style = "sapphire"
+
+[jobs]
+symbol = "✦"
+number_threshold = 1
+format = "[$symbol$number]($style) "
+style = "bold mauve"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+format = "[$time]($style)"
+style = "overlay0"
+
+[sudo]
+disabled = false
+format = "[$symbol]($style)"
+symbol = "󰌆 "
+style = "bold maroon"
+
+[battery]
+disabled = true

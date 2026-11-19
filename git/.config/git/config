@@ -1,0 +1,71 @@
+[init]
+	defaultBranch = main
+[core]
+	pager = less -FRX
+	autocrlf = input
+	whitespace = trailing-space,space-before-tab
+	editor = nvim
+[pull]
+	rebase = true
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+	prunetags = true
+[rebase]
+	autoStash = true
+	autoSquash = true
+[merge]
+	conflictstyle = diff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+	renames = copies
+[rerere]
+	enabled = true
+	autoupdate = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[commit]
+	verbose = true
+[status]
+	showUntrackedFiles = all
+[log]
+	date = iso-local
+[color]
+	ui = auto
+[help]
+	autocorrect = 10
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	ci = commit
+	lg = log --oneline --graph --decorate
+	lga = log --oneline --graph --decorate --all
+	last = log -1 HEAD --stat
+	amend = commit --amend --no-edit
+	undo = reset --soft HEAD~1
+	unstage = restore --staged
+	wip = !git add -A && git commit -m wip
+	ds = diff --staged
+	root = rev-parse --show-toplevel
+	pushf = push --force-with-lease
+	fixup = commit --fixup
+	bd = branch -d
+	cleanup = "!git branch --merged | grep -vE '^\\*|main|master|develop' | xargs -r git branch -d"
+	contributors = shortlog -sn --no-merges
+	aliases = config --get-regexp '^alias\\.'
+	stash-all = stash push --include-untracked
+[include]
+	# put [user] name/email in this untracked file
+	path = ~/.config/git/config.local
+# Different identity for work repos: put them under ~/work and create config.work
+[includeIf "gitdir:~/work/"]
+	path = ~/.config/git/config.work

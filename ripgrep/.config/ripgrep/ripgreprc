@@ -1,0 +1,16 @@
+--smart-case
+--hidden
+--glob=!**/.git/*
+--glob=!**/node_modules/*
+--glob=!**/__pycache__/*
+--max-columns=200
+--max-columns-preview
+# Catppuccin Mocha colors (R,G,B)
+--colors=path:fg:137,180,250
+--colors=line:fg:108,112,134
+--colors=column:fg:108,112,134
+--colors=match:fg:243,139,168
+--colors=match:style:bold
+# Extra file types: rg -t web foo, rg -t conf foo
+--type-add=web:*.{html,css,scss,js,jsx,ts,tsx,vue,svelte}
+--type-add=conf:*.{conf,cfg,ini,toml,yaml,yml,json}
