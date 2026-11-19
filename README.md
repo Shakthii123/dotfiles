@@ -428,3 +428,43 @@ Catppuccin colors. `rg -t web foo` and `rg -t conf foo` search web or config fil
   in Terminal.app/iTerm2 enable "Use Option as Meta key".
 - **Neovim says a plugin failed**: `:Lazy sync`; for `Telescope` live grep install ripgrep.
 - **tmux `prefix r` says no such file**: `~/.tmux.conf` is not linked; run `./install.sh tmux`.
+
+## There are two ways, depending on whether you want to go back for now or for good.
+
+Temporarily (just this terminal window)
+
+Start a plain shell with no config:
+
+```bash
+exec bash --noprofile --norc     # plain bash
+exec zsh -f                      # plain zsh
+```
+Close the window and the next terminal is customized again. Only the prompt and shell are affected; tmux and Neovim keep their settings.
+
+Permanently (remove the dotfiles)
+
+From the repo folder:
+
+```bash
+cd ~/dotfiles
+./uninstall.sh -n                # dry run: shows what would be removed
+./uninstall.sh --restore         # removes the links and puts your old .bak files back
+```
+It asks before doing anything. Your history, the repo itself, and ~/.zshrc.local are left alone. Add --purge if you also want the tmux and Neovim plugin data and caches deleted.
+
+Then open a new terminal. If zsh shows a first-run setup menu, press q.
+
+If you changed your login shell
+
+Switch back to what you had before, then log out and back in:
+
+```bash
+chsh -s /bin/bash
+```
+Just one tool
+
+To drop a single package, for example Starship or tmux:
+
+```bash
+cd ~/dotfiles && stow -D starship
+```
