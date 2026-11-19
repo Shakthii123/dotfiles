@@ -429,7 +429,7 @@ Catppuccin colors. `rg -t web foo` and `rg -t conf foo` search web or config fil
 - **Neovim says a plugin failed**: `:Lazy sync`; for `Telescope` live grep install ripgrep.
 - **tmux `prefix r` says no such file**: `~/.tmux.conf` is not linked; run `./install.sh tmux`.
 
-## There are two ways, depending on whether you want to go back for now or for good.
+## 6. There are two ways, depending on whether you want to go back for now or for good.
 
 Temporarily (just this terminal window)
 
