@@ -61,8 +61,20 @@ else
   alias ll='ls -lah'
 fi
 # Debian/Ubuntu ship bat as 'batcat'
-if command -v bat >/dev/null; then alias cat='bat --paging=never'
-elif command -v batcat >/dev/null; then alias cat='batcat --paging=never'; fi
+# Set up cat alias if either binary is available
+if command -v bat >/dev/null 2>&1; then
+    alias cat='bat --paging=never'
+elif command -v batcat >/dev/null 2>&1; then
+    alias cat='batcat --paging=never'
+fi
+
+# Set up less alias if either binary is available
+if command -v batcat >/dev/null 2>&1; then
+    alias less='batcat'
+elif command -v bat >/dev/null 2>&1; then
+    alias less='bat'
+fi
+
 alias ..='cd ..'
 alias ...='cd ../..'
 alias grep='grep --color=auto'
