@@ -50,6 +50,9 @@ zstyle ':completion:*:*:kill:*' menu yes select
 zstyle ':completion:*:kill:*' force-list always
 if (( $+commands[dircolors] )); then eval "$(dircolors -b)"; fi
 [[ -n ${LS_COLORS-} ]] && zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+# Share command history across all open terminal tabs/windows instantly
+setopt share_history
+setopt hist_ignore_all_dups  # Don't save duplicate commands
 
 # ---------- Aliases ----------
 if command -v eza >/dev/null; then
@@ -74,6 +77,10 @@ if command -v batcat >/dev/null 2>&1; then
 elif command -v bat >/dev/null 2>&1; then
     alias less='bat'
 fi
+mdview() {
+  glow "$1" | less -R -n
+}
+alias -s md='mdview'
 
 alias ..='cd ..'
 alias ...='cd ../..'
@@ -127,3 +134,4 @@ done
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 [[ -n ${ZSH_PROFILE-} ]] && zprof
+cd devops/
