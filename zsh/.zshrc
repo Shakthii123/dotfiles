@@ -58,7 +58,9 @@ setopt hist_ignore_all_dups  # Don't save duplicate commands
 if command -v eza >/dev/null; then
   alias ls='eza --icons --group-directories-first'
   alias ll='eza -lah --icons --git --group-directories-first'
-  alias lta='eza --tree --icons'
+  alias lt='eza --tree --icons'
+  alias lta='eza --tree --icons=always --color=always'
+
 else
   alias ls='ls --color=auto'
   alias ll='ls -lah'
@@ -70,6 +72,7 @@ if command -v bat >/dev/null 2>&1; then
 elif command -v batcat >/dev/null 2>&1; then
     alias cat='batcat --paging=never'
 fi
+export GLOW_PAGER='less -R'
 
 # Set up less alias if either binary is available
 if command -v batcat >/dev/null 2>&1; then
@@ -77,10 +80,7 @@ if command -v batcat >/dev/null 2>&1; then
 elif command -v bat >/dev/null 2>&1; then
     alias less='bat'
 fi
-mdview() {
-  glow "$1" | less -R -n
-}
-alias -s md='mdview'
+alias md="glow -c | less -R"
 
 alias ..='cd ..'
 alias ...='cd ../..'
