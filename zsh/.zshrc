@@ -28,6 +28,13 @@ bindkey '^[[3~' delete-char;       bindkey '^[[3;5~' kill-word      # Delete / C
 bindkey '^[[Z' reverse-menu-complete                                 # Shift-Tab
 
 # ---------- Completion ----------
+# Optional extra completions (the zsh-completions package); must be on fpath before compinit.
+for _d in ~/.local/share/zsh/plugins/zsh-completions/src /usr/share/zsh-completions \
+          /usr/share/zsh/plugins/zsh-completions /opt/homebrew/share/zsh-completions \
+          /usr/local/share/zsh-completions; do
+  [[ -d $_d ]] && fpath=("$_d" $fpath)
+done
+unset _d
 # compinit is slow, so the dump file is only rebuilt once a day (or by `rebuild-completions`).
 mkdir -p ~/.cache
 _zsh_compinit() {
@@ -134,4 +141,4 @@ done
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 [[ -n ${ZSH_PROFILE-} ]] && zprof
-cd devops/
+cd ~/devops 2>/dev/null

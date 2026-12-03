@@ -162,7 +162,17 @@ The default macOS bash is version 3.2 and lacks some features (`autocd`, `globst
 | `Ctrl-s`                 | search history forward (terminal flow control is switched off)  |
 | `Alt-.`                  | insert the last argument of the previous command (zsh)          |
 | `Ctrl-z` on empty prompt | bring the suspended job back (zsh)                              |
-| `Ctrl-x Ctrl-y`          | copy the current command line to the clipboard (bash)           |
+| `Ctrl-x Ctrl-y`          | copy the current command line to the clipboard                  |
+| `Alt-s`                  | put `sudo` in front of the line (again: remove it); empty line = last command (zsh) |
+| `Alt-Up` / `Alt-Down`    | `cd ..` / `cd -`, keeping what you had typed (zsh)              |
+| `Ctrl-p` / `Ctrl-n`      | same as Up / Down: search history by what you typed (zsh)       |
+| `Space` after `!!` / `!$`| expands it in place so you can check it (zsh)                   |
+| `Ctrl-x a`               | expand the alias under the cursor (zsh)                         |
+| `Ctrl-x l`               | list the current folder without losing the line (zsh)           |
+| `Ctrl-x r`               | restart zsh to apply config changes (zsh)                       |
+| `Ctrl-x g b` `h` `f` `s` `t` | fuzzy-pick git **b**ranches, commits (**h**ashes), changed **f**iles, **s**tashes, **t**ags and insert them; Tab selects several (zsh, needs fzf) |
+| paste a URL              | `? & #` are escaped for you, so it does not break the command (zsh) |
+| `zkeys`                  | print this cheat sheet in the terminal (zsh)                    |
 
 ### Aliases
 - **Listing and viewing:** `ls` `ll` `la` `lt` `lta` `lm` (newest first) use eza; `cat` uses bat.
@@ -173,6 +183,19 @@ The default macOS bash is version 3.2 and lacks some features (`autocd`, `globst
   `please` (rerun the last command with sudo), `update` (apt or brew upgrade), `myip`, `now`.
 - **Docker** (only if installed): `dk`/`d`, `dc`, `dps`.
 - **zsh only:** global alias `NE` = `2>/dev/null` (e.g. `find / -name x NE`).
+- **More git** (`60-devops.zsh`): `gst` `gaa` `gap` (patch) `gcm` (commit -m) `gswc` (switch -c) `grs` `grss`
+  `grb` `grbi` `grbc` `grba` `gmg` (merge) `gchp` (cherry-pick) `gsp` `gsl` `gsh` `gdw` `gla` `gwt`,
+  `gundo` (undo last commit, keep changes), `gwip` / `gunwip`, `gmain` (switch to main/master).
+- **kubectl** (if installed): `k` `kg` `kgp` `kgpw` `kgpa` `kgs` `kgd` `kgn` `kgi` `kga` `kge` `kd` `kl` `klf`
+  `kex` `kaf` `kak` `kdf` `kpf` `kro` `krr` `ktp` `ktn` `kcc`.
+- **Docker** (if installed): `dpa` `dim` `dex` `dlg` `dstats` `dprune` and Compose: `dcu` (up -d) `dcd` `dcr` `dcl` `dcp` `dcb`.
+- **Terraform** (if installed): `tf` `tfi` `tfiu` `tfv` `tff` `tfp` `tfpo` (plan -out) `tfaa` (apply that plan) `tfa` `tfd` `tfo` `tfsl` `tfw`.
+- **AWS / Ansible / systemd** (if installed): `awswho`; `ap` `apc` `av` `agi`; `sc` `scs` `scr` `jctl` `jctlf`.
+- **Global aliases** (zsh, written anywhere on the line): `NUL` (`>/dev/null 2>&1`), `GG` (`| grep -i`),
+  `LL` (`| less -R`), `HH`, `TT`, `WC` (`| wc -l`), `SRT`, `XA` (`| xargs`), `JQ`, `CP` (`| copy`), and `NE`.
+  Example: `ps aux GG nginx`, `kubectl get pods -o json JQ CP`.
+- **Suffix aliases** (zsh): type just a file name. `main.tf`, `*.yml`, `*.json`, `*.toml`, `*.conf`, `*.txt`
+  open in `$EDITOR`; `*.md` opens in glow; `*.log` follows with `less +F`; `*.tar.gz` `*.zip` `*.7z` unpack with `extract`.
 
 ### Functions
 | command            | does                                                        |
@@ -202,10 +225,46 @@ The default macOS bash is version 3.2 and lacks some features (`autocd`, `globst
 | `gprune`           | delete local branches already merged                        |
 | `copy`, `copylast` | pipe into the clipboard (`ls \| copy`) / copy the last command |
 | `rebuild-completions` | zsh: rebuild the completion cache                        |
+| `mark [name]`      | bookmark this folder; then `cd ~name` or `jump name` anywhere  |
+| `jump [name]`, `marks`, `unmark name` | go to / list / remove bookmarks (`jump` alone: fzf picker) |
+| `dots`, `zedit [name]` | cd to this repo / edit a zsh config file (no name: fzf picker) |
+| `ztime [n]`        | average start-up time of an interactive zsh                  |
+| `autols`           | switch "list files after every `cd`" on or off               |
+| `kctx`, `kns`      | switch kubectl context / namespace (fzf picker without an argument) |
+| `kpod`, `klogs`, `kshell` | pick a pod with fzf: print its name / follow its logs / open a shell (pass `-n ns`) |
+| `dsh`, `dlogs`, `drm` | pick a Docker container: open a shell / follow logs / remove (Tab = several) |
+| `tfws`             | pick a Terraform workspace                                   |
+| `awsp [profile]`, `awsr [region]`, `awsec2` | set `AWS_PROFILE` (`awsp -` unsets) / region / list EC2 instances |
+| `fga`, `fgl`       | fuzzy-stage changed files / browse the git log with diffs    |
+| `topcmds`, `topmem`, `topcpu` | most used commands / top memory / top CPU processes |
+| `sslexp host`, `httpcode url`, `curltime url` | certificate expiry / HTTP status / request timing |
+| `whoport 8080`, `killport 8080 [signal]` | who listens on a port / stop it                |
+| `localip`, `epoch [secs]`, `uuid`, `b64e` `b64d`, `urlencode` `urldecode`, `jl` | small converters; `jl` = pretty JSON in a pager |
+| `fman`             | search man pages with a preview                              |
+| `zmv`, `zcp`, `zln`, `zcalc` | bulk rename/copy/link (`zmv *.JPG *.jpg`), calculator    |
 
 Both shells load extra files from `conf.d/` in name order: `~/.config/zsh/conf.d/*.zsh` and
 `~/.config/bash/conf.d/*.bash`. Add your own (for example `60-work.zsh`) and it is sourced on the
 next shell; name it `60-work.local.zsh` to keep it out of git. Delete a file to switch that part off.
+
+### More zsh features (the `40`-`70` drop-ins)
+| file                | adds                                                                    |
+|---------------------|-------------------------------------------------------------------------|
+| `40-keys.zsh`       | the extra keys above, fzf git pickers, `zkeys`, faster `Esc`, URL-safe paste |
+| `45-completion.zsh` | extra completion styles; completions for kubectl, helm, kustomize, kind, minikube, eksctl, argocd, flux, k9s, gh, terraform, aws (generated once into `~/.cache/zsh/comp` and loaded only when you press Tab); optional fzf-tab |
+| `55-navigation.zsh` | directory stack that survives closing the terminal, bookmarks, `dots`, `zedit`, `ztime`, `autols` |
+| `60-devops.zsh`     | the git, kubectl, Docker, Terraform, AWS, Ansible and systemd shortcuts above |
+| `70-utils.zsh`      | history filter, `zmv`, global and suffix aliases, "command not found" hints, bell after long commands, helpers |
+
+Settings you can put in `~/.zshrc.local`:
+
+    ZSH_NOTIFY_AFTER=60     # ring the terminal bell when a command ran longer than 60 s (default 30, 0 = off)
+    ZSH_AUTO_LS=1           # list files after every cd (or toggle at any time with `autols`)
+
+Optional plugins (nothing breaks if they are missing). After installing, run `rebuild-completions` once:
+
+    git clone https://github.com/Aloxaf/fzf-tab ~/.local/share/zsh/plugins/fzf-tab                # Tab opens an fzf list with previews
+    git clone https://github.com/zsh-users/zsh-completions ~/.local/share/zsh/plugins/zsh-completions   # completions for many more tools
 
 ### tmux (prefix is `Ctrl-a`)
 | keys                    | action                                              |
@@ -348,6 +407,10 @@ Catppuccin colors. `rg -t web foo` and `rg -t conf foo` search web or config fil
 - Environment: `EDITOR`, `VISUAL`, `PAGER`, `LESS`, `PATH`, `RIPGREP_CONFIG_PATH`, `BAT_THEME`
 - fzf: default commands, preview commands, colors, height and layout (`FZF_*` variables)
 - Which plugins and tools load (each is a guarded block: remove it to disable)
+- Completions generated for DevOps tools: the list of `_zsh_tool_completion ...` lines in `conf.d/45-completion.zsh`
+- Long-command bell: `ZSH_NOTIFY_AFTER` (seconds) and `ZSH_NOTIFY_IGNORE` (programs that never ring it) in `conf.d/70-utils.zsh`
+- Commands kept out of the history file: the `case` list in `_zsh_history_filter` in `conf.d/70-utils.zsh`
+- Bookmarks file: `ZSH_MARKS_FILE` (default `~/.config/zsh/marks.local`, not tracked by git)
 
 ### bash: `bash/.bashrc`, `bash/.bash_profile`, `bash/.config/bash/extra.bash`
 - Same areas as zsh: history (`HISTSIZE`, `HISTCONTROL`), `shopt` options, `bind` key bindings
@@ -427,6 +490,15 @@ Catppuccin colors. `rg -t web foo` and `rg -t conf foo` search web or config fil
 - **Alt shortcuts do nothing on macOS**: Alacritty and kitty are configured for Option-as-Alt;
   in Terminal.app/iTerm2 enable "Use Option as Meta key".
 - **Neovim says a plugin failed**: `:Lazy sync`; for `Telescope` live grep install ripgrep.
+- **New zsh files are not loaded after `git pull`**: link them with `./install.sh zsh`, then `reload`.
+- **zsh prints an error when it starts**: find the file with `for f in ~/.config/zsh/conf.d/*.zsh; do zsh -n "$f" || echo "$f"; done`
+  (`zsh -n` only checks syntax; a file with an error does not stop the other files from loading).
+- **`Alt-Up`, `Alt-Down` or `Alt-s` do nothing**: your terminal sends other codes. Run `cat -v`, press the key and
+  copy what it prints into a `bindkey '<that text>' cd-up` line in `~/.zshrc.local` (see `40-keys.zsh`).
+- **Tab completion for kubectl, helm, ... is missing**: the tool must be on `PATH`; run `rebuild-tool-completions`
+  and `rebuild-completions`, then open a new shell.
+- **The terminal beeps after long commands**: that is the long-command bell; set `ZSH_NOTIFY_AFTER=0` in `~/.zshrc.local`.
+- **`mark` names are gone**: they live in `~/.config/zsh/marks.local`; the file is per machine and not in git.
 - **tmux `prefix r` says no such file**: `~/.tmux.conf` is not linked; run `./install.sh tmux`.
 
 ## 6. There are two ways, depending on whether you want to go back for now or for good.

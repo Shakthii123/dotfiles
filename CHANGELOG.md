@@ -18,6 +18,13 @@
 - **uninstall.sh**: `--help` output and cache purge list.
 
 ## Added
+- zsh: five new drop-ins `40-keys`, `45-completion`, `55-navigation`, `60-devops`, `70-utils`:
+  `Alt-s` sudo toggle, `Alt-Up/Down` cd, fzf git pickers (`Ctrl-x g b/h/f/s/t`), `zkeys` cheat sheet,
+  URL-safe paste, lazy completions for kubectl/helm/terraform/aws and other DevOps tools, optional
+  fzf-tab and zsh-completions, remembered directory stack, bookmarks (`mark`/`jump`), git/kubectl/Docker/
+  Terraform/AWS/Ansible/systemd shortcuts with fzf pickers, history filter, `zmv`, global and suffix
+  aliases, long-command bell, network and encoding helpers. `.zshrc` puts zsh-completions on `fpath`;
+  `uninstall.sh --purge` also removes `~/.cache/zsh` and `~/.local/state/zsh`.
 - zsh `conf.d/` drop-ins (options, aliases, functions, tools, WSL) matching the bash package,
   cached daily `compinit`, richer completion styling, more keys, autosuggestion tuning.
 - git: more aliases and sane defaults, `includeIf` for a work identity, more global ignores.

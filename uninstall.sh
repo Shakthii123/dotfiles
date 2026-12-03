@@ -102,6 +102,7 @@ fi
 if [[ $PURGE -eq 1 ]]; then
   PURGE_PATHS=("$HOME/.tmux/plugins" "$HOME/.local/share/tmux" "$HOME/.local/share/nvim"
                "$HOME/.local/state/nvim" "$HOME/.cache/nvim" "$HOME/.cache/zsh-compcache"
+               "$HOME/.cache/zsh" "$HOME/.local/state/zsh"
                "$HOME"/.cache/zcompdump*)
   FOUND=()
   for d in "${PURGE_PATHS[@]}"; do [[ -e $d ]] && FOUND+=("$d"); done
