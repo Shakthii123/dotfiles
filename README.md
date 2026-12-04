@@ -187,9 +187,10 @@ The default macOS bash is version 3.2 and lacks some features (`autocd`, `globst
   `grb` `grbi` `grbc` `grba` `gmg` (merge) `gchp` (cherry-pick) `gsp` `gsl` `gsh` `gdw` `gla` `gwt`,
   `gundo` (undo last commit, keep changes), `gwip` / `gunwip`, `gmain` (switch to main/master).
 - **kubectl** (if installed): `k` `kg` `kgp` `kgpw` `kgpa` `kgs` `kgd` `kgn` `kgi` `kga` `kge` `kd` `kl` `klf`
-  `kex` `kaf` `kak` `kdf` `kpf` `kro` `krr` `ktp` `ktn` `kcc`.
-- **Docker** (if installed): `dpa` `dim` `dex` `dlg` `dstats` `dprune` and Compose: `dcu` (up -d) `dcd` `dcr` `dcl` `dcp` `dcb`.
-- **Terraform** (if installed): `tf` `tfi` `tfiu` `tfv` `tff` `tfp` `tfpo` (plan -out) `tfaa` (apply that plan) `tfa` `tfd` `tfo` `tfsl` `tfw`.
+  `kex` `kaf` `kak` `kdf` `kpf` `kro` `krr` `ktp` `ktn` `kcc` `kgcm` `kgsec` `kgns` `kdel`, and `ksecret name` (decoded secret values, needs jq).
+- **Docker** (if installed): `dpa` `dim` `dex` `dlg` `dstats` `dprune` and Compose: `dcu` (up -d) `dcd` `dcr` `dcl` `dcp` `dcb` `dcx` (exec).
+- **Terraform** (if installed): `tf` `tfi` `tfiu` `tfv` `tff` `tfp` `tfpo` (plan -out) `tfaa` (apply that plan) `tfa` `tfd` `tfo` `tfsl` `tfsh` `tfw`.
+- **Helm / GitHub CLI** (if installed): `hls` `hup` `hun` `hrepo` `htpl` `hlint`; `ghpc` (PR create) `ghpl` `ghpw` `ghrw` `ghrun` `ghwatch`.
 - **AWS / Ansible / systemd** (if installed): `awswho`; `ap` `apc` `av` `agi`; `sc` `scs` `scr` `jctl` `jctlf`.
 - **Global aliases** (zsh, written anywhere on the line): `NUL` (`>/dev/null 2>&1`), `GG` (`| grep -i`),
   `LL` (`| less -R`), `HH`, `TT`, `WC` (`| wc -l`), `SRT`, `XA` (`| xargs`), `JQ`, `CP` (`| copy`), and `NE`.
@@ -251,7 +252,7 @@ next shell; name it `60-work.local.zsh` to keep it out of git. Delete a file to 
 | file                | adds                                                                    |
 |---------------------|-------------------------------------------------------------------------|
 | `40-keys.zsh`       | the extra keys above, fzf git pickers, `zkeys`, faster `Esc`, URL-safe paste |
-| `45-completion.zsh` | extra completion styles; completions for kubectl, helm, kustomize, kind, minikube, eksctl, argocd, flux, k9s, gh, terraform, aws (generated once into `~/.cache/zsh/comp` and loaded only when you press Tab); optional fzf-tab |
+| `45-completion.zsh` | extra completion styles; completions for kubectl, helm, kustomize, kind, minikube, eksctl, argocd, flux, k9s, gh, istioctl, trivy, cosign, just, uv, ruff, plus terraform, vault, packer, nomad, consul, aws (generated once into `~/.cache/zsh/comp` and loaded only when you press Tab); optional fzf-tab |
 | `55-navigation.zsh` | directory stack that survives closing the terminal, bookmarks, `dots`, `zedit`, `ztime`, `autols` |
 | `60-devops.zsh`     | the git, kubectl, Docker, Terraform, AWS, Ansible and systemd shortcuts above |
 | `70-utils.zsh`      | history filter, `zmv`, global and suffix aliases, "command not found" hints, bell after long commands, helpers |

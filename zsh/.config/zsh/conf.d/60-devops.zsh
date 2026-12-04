@@ -71,6 +71,11 @@ if (( $+commands[kubectl] )); then
   alias ktp='kubectl top pods'
   alias ktn='kubectl top nodes'
   alias kcc='kubectl config current-context'
+  alias kgcm='kubectl get configmaps'
+  alias kgsec='kubectl get secrets'
+  alias kgns='kubectl get namespaces'
+  alias kdel='kubectl delete'
+  (( $+commands[jq] )) && ksecret() { kubectl get secret "$@" -o json | jq '.data | map_values(@base64d)'; }   # ksecret name [-n ns]: decoded values
 
   # kctx / kns: switch context / namespace (skipped when the kubectx / kubens tools exist)
   if (( ! $+commands[kubectx] )); then
@@ -121,6 +126,7 @@ if (( $+commands[docker] )); then
   alias dcl='docker compose logs -f --tail=100'
   alias dcp='docker compose ps'
   alias dcb='docker compose build'
+  alias dcx='docker compose exec'
 
   if (( $+commands[fzf] )); then
     _docker_pick() { docker ps "$@" --format '{{.Names}}\t{{.Image}}\t{{.Status}}' | fzf --prompt='container> ' | cut -f1; }
@@ -152,6 +158,7 @@ if (( $+commands[terraform] )); then
   alias tfd='terraform destroy'
   alias tfo='terraform output'
   alias tfsl='terraform state list'
+  alias tfsh='terraform state show'
   alias tfw='terraform workspace'
   if (( $+commands[fzf] )); then
     tfws() {       # tfws   pick a Terraform workspace
@@ -192,6 +199,26 @@ if (( $+commands[ansible-playbook] )); then
   alias apc='ansible-playbook --check --diff'
   alias av='ansible-vault'
   alias agi='ansible-galaxy install -r requirements.yml'
+fi
+
+# ---------- Helm ----------
+if (( $+commands[helm] )); then
+  alias hls='helm list -A'
+  alias hup='helm upgrade --install'
+  alias hun='helm uninstall'
+  alias hrepo='helm repo update'
+  alias htpl='helm template'
+  alias hlint='helm lint'
+fi
+
+# ---------- GitHub CLI ----------
+if (( $+commands[gh] )); then
+  alias ghpc='gh pr create --fill'
+  alias ghpl='gh pr list'
+  alias ghpw='gh pr view --web'
+  alias ghrw='gh repo view --web'
+  alias ghrun='gh run list'
+  alias ghwatch='gh run watch'
 fi
 
 # ---------- systemd ----------

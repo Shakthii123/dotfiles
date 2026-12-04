@@ -141,4 +141,4 @@ done
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 [[ -n ${ZSH_PROFILE-} ]] && zprof
-cd ~/devops 2>/dev/null
+cd devops/

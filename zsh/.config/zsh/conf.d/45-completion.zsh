@@ -41,18 +41,28 @@ _zsh_tool_completion argocd    argocd completion zsh
 _zsh_tool_completion flux      flux completion zsh
 _zsh_tool_completion k9s       k9s completion zsh
 _zsh_tool_completion gh        gh completion -s zsh
+_zsh_tool_completion istioctl  istioctl completion zsh
+_zsh_tool_completion trivy     trivy completion zsh
+_zsh_tool_completion cosign    cosign completion zsh
+_zsh_tool_completion just      just --completions zsh
+_zsh_tool_completion uv        uv generate-shell-completion zsh
+_zsh_tool_completion ruff      ruff generate-shell-completion zsh
 
 unfunction _zsh_tool_completion
 
 # Short names complete like the real command
 (( $+functions[_kubectl] && $+functions[compdef] )) && compdef _kubectl k
 
-# terraform and aws only offer bash-style completion
-if (( $+commands[terraform] || $+commands[aws_completer] )); then
+# HashiCorp tools and aws only offer bash-style completion
+_zsh_bash_tools=()
+for _t in terraform vault packer nomad consul; do (( $+commands[$_t] )) && _zsh_bash_tools+=($_t); done
+if (( $#_zsh_bash_tools || $+commands[aws_completer] )); then
   autoload -Uz bashcompinit && bashcompinit
-  (( $+commands[terraform] ))     && complete -o nospace -C "$commands[terraform]" terraform tf
+  for _t in $_zsh_bash_tools; do complete -o nospace -C "$commands[$_t]" $_t; done
+  (( $+commands[terraform] ))     && complete -o nospace -C "$commands[terraform]" tf
   (( $+commands[aws_completer] )) && complete -C "$commands[aws_completer]" aws
 fi
+unset _t _zsh_bash_tools
 
 # Forget the cached scripts (they are rebuilt the next time you start a shell)
 rebuild-tool-completions() { command rm -rf "$_zsh_comp_dir" && echo "removed $_zsh_comp_dir; open a new shell"; }

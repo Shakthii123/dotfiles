@@ -124,6 +124,7 @@ MOVE / EDIT
   Up / Down, Ctrl-p / Ctrl-n   history search for what you typed
   Ctrl-Left/Right, Alt-Left/Right   jump by word
   Alt-.                  paste the last argument of the previous command
+  Alt-h                  open the man page of the command on the line (also: help git commit)
   Ctrl-x Ctrl-e          edit the line in $EDITOR
   Ctrl-x Ctrl-y          copy the line to the clipboard
   Ctrl-x a               expand the alias under the cursor
