@@ -18,6 +18,14 @@
 - **uninstall.sh**: `--help` output and cache purge list.
 
 ## Added
+- **zsh/conf.d/80-extras.zsh**: auto `.venv`, mise hook, Ctrl-Space accept, line helpers, `fssh`, `frg`, `gcof`, `gbd`, `gbclean`, `retry`, `waitport`, `sizeof`, `showpath`, `fenv`; `zkeys` lists them.
+- **Amazon Linux 2023 support** in `install-deps.sh` (x86_64 and Graviton): dnf packages with
+  `strict=0`, then GitHub-release downloads (fzf, ripgrep, fd, bat, eza, zoxide, Neovim) into
+  `~/.local`, Stow built from source, Starship into `~/.local/bin`, zsh plugins cloned into
+  `~/.local/share/zsh/plugins`. Amazon Linux 2 stops with a clear message. `--extras` flag.
+- `update` alias runs `sudo dnf upgrade` when dnf exists; `.zshrc` also looks for plugins under
+  `~/.local/share/zsh/plugins`.
+- `install.sh`, `install-deps.sh`, `uninstall.sh` are executable again.
 - zsh: five new drop-ins `40-keys`, `45-completion`, `55-navigation`, `60-devops`, `70-utils`:
   `Alt-s` sudo toggle, `Alt-Up/Down` cd, fzf git pickers (`Ctrl-x g b/h/f/s/t`), `zkeys` cheat sheet,
   URL-safe paste, lazy completions for kubectl/helm/terraform/aws and other DevOps tools, optional

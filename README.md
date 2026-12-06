@@ -34,8 +34,12 @@ Scripts: `install-deps.sh` (programs), `install.sh` (links), `uninstall.sh` (und
 
 ### Step 0: before you start
 - You need a terminal, `git`, `curl` and a package manager: **Homebrew** (macOS/Linux),
-  **apt** (Debian/Ubuntu/WSL), **dnf** (Fedora) or **pacman** (Arch). Other systems: install the
-  tools listed in `install-deps.sh` by hand.
+  **apt** (Debian/Ubuntu/WSL), **dnf** (Fedora, **Amazon Linux 2023**) or **pacman** (Arch). Other
+  systems: install the tools listed in `install-deps.sh` by hand.
+- **Amazon Linux:** Amazon Linux 2023 is supported on x86_64 and Graviton (aarch64). Amazon Linux 2
+  is not (end of support was 2026-06-30; its glibc is too old for current Neovim): the installer
+  stops with a message. On AL2023 the tools missing from its repos (bat, fd, eza, ...) are
+  downloaded from GitHub into `~/.local/bin`, so the machine needs internet access to github.com.
 - On Linux/WSL you need `sudo` rights. Nothing in this repo needs root otherwise.
 - The repo can live anywhere, but `~/dotfiles` is the convention and is used in the examples.
 
@@ -49,8 +53,40 @@ Scripts: `install-deps.sh` (programs), `install.sh` (links), `uninstall.sh` (und
 It installs stow, zsh, tmux, Neovim, git, fzf, ripgrep, fd, bat, eza, zoxide, starship and the zsh
 plugins (autosuggestions, syntax highlighting). It asks before running the Starship installer
 and warns if Neovim is older than 0.9 or tmux older than 3.2.
-Optional: `./install-deps.sh --ble` also installs ble.sh (bash autosuggestions).
+Optional: `./install-deps.sh --ble` also installs ble.sh (bash autosuggestions);
+`./install-deps.sh --extras` also clones `fzf-tab` and `zsh-completions` into `~/.local/share/zsh/plugins`.
+On Amazon Linux 2023 the script finishes by printing the `chsh` command that makes zsh your login
+shell (needs `util-linux-user`, which it installs). Skip Step 3 on a server: the Nerd Font belongs
+on the computer you connect *from*.
 Check it worked: `stow --version && nvim --version | head -1 && fzf --version`.
+
+#### Installing only GNU Stow by hand
+`install-deps.sh` does this for you; use these if you want just Stow.
+
+    # Debian / Ubuntu / WSL
+    sudo apt update && sudo apt install -y stow
+    # Fedora / RHEL / Rocky / Alma
+    sudo dnf install -y stow
+    # Arch
+    sudo pacman -S --needed stow
+    # macOS or Linuxbrew
+    brew install stow
+    # openSUSE
+    sudo zypper install -y stow
+    # Alpine
+    sudo apk add stow
+
+    # Amazon Linux 2023 (no stow package: build it, needs perl and make)
+    sudo dnf install -y perl make bzip2 perl-Test-Output perl-IO-stringy curl tar
+    cd "$(mktemp -d)"
+    curl -fsSLO https://ftp.gnu.org/gnu/stow/stow-2.4.1.tar.gz
+    tar xzf stow-2.4.1.tar.gz && cd stow-2.4.1
+    ./configure --prefix="$HOME/.local" && make && make install
+    export PATH="$HOME/.local/bin:$PATH"     # add this line to ~/.zshrc.local too
+
+    stow --version        # check
+
+Then link a package: `cd ~/dotfiles && stow --no-folding -t ~ zsh` (or just `./install.sh`).
 
 ### Step 3: install a Nerd Font
 `install-deps.sh` tries (Homebrew and pacman). Otherwise download *JetBrainsMono Nerd Font* from
@@ -256,6 +292,7 @@ next shell; name it `60-work.local.zsh` to keep it out of git. Delete a file to 
 | `55-navigation.zsh` | directory stack that survives closing the terminal, bookmarks, `dots`, `zedit`, `ztime`, `autols` |
 | `60-devops.zsh`     | the git, kubectl, Docker, Terraform, AWS, Ansible and systemd shortcuts above |
 | `70-utils.zsh`      | history filter, `zmv`, global and suffix aliases, "command not found" hints, bell after long commands, helpers |
+| `80-extras.zsh`     | `.venv` activates when you `cd` into a project (off with `ZSH_AUTO_VENV=0`), mise hook, Ctrl-Space accepts the suggestion, Ctrl-x d/p/2 and Ctrl-x Ctrl-l/g/j line helpers, `fssh`, `frg`, `gcof`, `gbd`, `gbclean`, `retry`, `waitport`, `sizeof`, `showpath`, `fenv` |
 
 Settings you can put in `~/.zshrc.local`:
 
@@ -456,6 +493,12 @@ Catppuccin colors. `rg -t web foo` and `rg -t conf foo` search web or config fil
 ---
 
 ## 5. Troubleshooting
+
+- **`./install-deps.sh: Permission denied`**: the executable bit was lost (zip/tar tools do that).
+  Run `bash install-deps.sh`, or `chmod +x install.sh install-deps.sh uninstall.sh`.
+- **Amazon Linux: `command not found: bat/eza/fd`**: they live in `~/.local/bin`; open a new shell
+  or add `export PATH="$HOME/.local/bin:$PATH"`. `dnf install` of a missing package is skipped
+  on purpose; the GitHub download is the fallback.
 
 - **`stow` says "existing target is not owned by stow"**: a real file or foreign symlink is in
   the way. Use `./install.sh` (backs it up automatically) or move the file yourself.

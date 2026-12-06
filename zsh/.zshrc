@@ -118,7 +118,7 @@ fi
 for _f in ~/.config/zsh/conf.d/*.zsh(N); do [[ -r $_f ]] && source "$_f"; done
 unset _f
 
-# ---------- Plugins (apt / brew / pacman / dnf paths) ----------
+# ---------- Plugins (apt / brew / pacman / dnf paths, or cloned into ~/.local/share/zsh/plugins) ----------
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=40
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
@@ -126,14 +126,16 @@ for f in \
   /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
   /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
   /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
-  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh; do
+  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  ~/.local/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh; do
   [[ -r $f ]] && source $f && break
 done
 for f in \
   /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
   /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
   /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
-  /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+  ~/.local/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
   [[ -r $f ]] && source $f && break
 done
 

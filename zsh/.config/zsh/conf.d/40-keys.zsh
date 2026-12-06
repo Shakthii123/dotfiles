@@ -145,6 +145,13 @@ FUZZY (fzf)
   Ctrl-x g b             git branches  Ctrl-x g h   commits     Ctrl-x g f   changed files
   Ctrl-x g s             stashes       Ctrl-x g t   tags        (Tab = select several)
 
+MORE (80-extras.zsh)
+  Ctrl-Space             accept the grey autosuggestion
+  Ctrl-x d / Ctrl-x p    insert today's date / the current folder
+  Ctrl-x Ctrl-l/g/j      append  | less  /  | grep -i  /  | jq .
+  Ctrl-x 2               append  2>&1
+  fssh   frg pat   gcof   gbd   gbclean   retry cmd   waitport host port   sizeof   showpath   fenv
+
 SHELL
   Ctrl-x r               restart zsh   (also: reload)
   zedit [name]           edit a zsh config file     dots   cd to the dotfiles repo

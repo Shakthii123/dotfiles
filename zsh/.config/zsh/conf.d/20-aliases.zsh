@@ -42,6 +42,7 @@ alias -g NE='2>/dev/null'   # e.g.  find / -name x NE
 
 # ---------- Package manager / Docker (only if installed) ----------
 (( $+commands[apt-get] )) && alias update='sudo apt-get update && sudo apt-get upgrade'
+(( $+commands[dnf] )) && alias update='sudo dnf upgrade'
 (( $+commands[brew] ))    && alias update='brew update && brew upgrade'
 if (( $+commands[docker] )); then
   alias dk='docker'

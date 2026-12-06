@@ -38,6 +38,7 @@ alias gpf='git push --force-with-lease'
 
 # ---------- Package manager / Docker (only if installed) ----------
 command -v apt-get >/dev/null 2>&1 && alias update='sudo apt-get update && sudo apt-get upgrade'
+command -v dnf >/dev/null 2>&1 && alias update='sudo dnf upgrade'
 if command -v docker >/dev/null 2>&1; then
   alias d='docker'
   alias dc='docker compose'
